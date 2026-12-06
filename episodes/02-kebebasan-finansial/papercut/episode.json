@@ -1,0 +1,67 @@
+{
+  "comp": "KebebasanFinansial",
+  "out": "kebebasan-finansial",
+  "narration": "../../narration",
+  "timing": "timing_narrator.js",
+  "fps": 30,
+  "start": 0.2,
+  "gap": 0.2,
+  "hold": 13,
+  "scenes": [
+    [
+      "S01Hook",
+      "l1_hook",
+      0
+    ],
+    [
+      "S02Budget",
+      "l2_budget",
+      0
+    ],
+    [
+      "S03Emergency",
+      "l3_emergency",
+      0
+    ],
+    [
+      "S04Assets",
+      "l4_assets",
+      0
+    ],
+    [
+      "S05Close",
+      "l5_close",
+      0
+    ]
+  ],
+  "banners": {
+    "S01Hook": "KENDALI ATAS UANG",
+    "S02Budget": "BEDAKAN BUTUH DAN INGIN",
+    "S03Emergency": "SIAPKAN DANA DARURAT",
+    "S04Assets": "BANGUN PENGHASILAN & ASET",
+    "S05Close": "KONSISTEN MEMBANGUN MASA DEPAN"
+  },
+  "cuts": {
+    "S02Budget": {
+      "kind": "tapePull"
+    },
+    "S03Emergency": {
+      "kind": "pageTurn"
+    },
+    "S04Assets": {
+      "kind": "zoomThrough"
+    },
+    "S05Close": {
+      "kind": "keyhole"
+    }
+  },
+  "cutSfx": {
+    "*": "cut",
+    "S02Budget": "tape-peel",
+    "S03Emergency": "page-flip",
+    "S04Assets": "whoosh",
+    "S05Close": "end-chime"
+  },
+  "sfxMinGapMs": 220,
+  "outroLead": 50
+}
