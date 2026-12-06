@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           EP="$GITHUB_WORKSPACE/episodes/01-uang-bekerja"
-          P="$EP/papercut"
+          P="$EP/build/papercut"
           mkdir -p "$P"
           cp -a library/papercut/template/. "$P/"
           cp "$EP/papercut/episode.json" "$P/episode.json"
@@ -89,6 +89,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: uang-bekerja-mp4
-          path: episodes/01-uang-bekerja/papercut/out/uang-bekerja.mp4
+          path: episodes/01-uang-bekerja/build/papercut/out/uang-bekerja.mp4
           if-no-files-found: error
           retention-days: 14
