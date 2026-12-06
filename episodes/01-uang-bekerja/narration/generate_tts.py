@@ -26,7 +26,7 @@ async def make_line(line):
     if not boundaries or not mp3.exists() or mp3.stat().st_size < 1000:
         raise RuntimeError("Narasi kosong untuk " + line["id"])
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-ar", "48000", "-ac", "1", str(wav)], check=True)
-    return line["id"], wav.name, boundaries
+    return line["id"], str(wav.relative_to(ROOT)), boundaries
 
 async def main():
     results = []
