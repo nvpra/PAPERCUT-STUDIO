@@ -70,7 +70,7 @@ jobs:
         run: |
           set -euo pipefail
           export PAPERCUT_LIB="$GITHUB_WORKSPACE/library"
-          cd episodes/01-uang-bekerja/papercut
+          cd episodes/01-uang-bekerja/build/papercut
           python "$PAPERCUT_LIB/tools/build_vo.py"
           python "$PAPERCUT_LIB/papercut/stubs.py"
           python "$PAPERCUT_LIB/tools/cues.py"
@@ -81,7 +81,7 @@ jobs:
           PAPERCUT_PY: python
         run: |
           set -euo pipefail
-          cd episodes/01-uang-bekerja/papercut
+          cd episodes/01-uang-bekerja/build/papercut
           bash "$GITHUB_WORKSPACE/library/tools/render.sh" --workers 2 --conc 2
           test -s "out/uang-bekerja.mp4"
           ffprobe -v error -show_entries format=duration,size -of json "out/uang-bekerja.mp4"
