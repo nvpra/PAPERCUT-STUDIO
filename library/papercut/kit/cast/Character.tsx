@@ -1,4 +1,5 @@
 import React from 'react';
+import {Img, staticFile} from 'remotion';
 import {Critter, type Acc, type Expr} from './Critter';
 import {getCharacterProfile, type CharacterProfile} from './character-profiles';
 
@@ -22,7 +23,8 @@ type CharacterProps = {
 
 /**
  * Profile-driven character entry point for scenes.
- * Change the profile data without touching scene timing, camera moves or cuts.
+ * Swap a profile without changing scene timing, camera moves or cuts.
+ * Image profiles use a transparent PNG and retain position/scale/facing animation.
  */
 export const Character: React.FC<CharacterProps> = ({
   profile = 'default',
@@ -43,34 +45,50 @@ export const Character: React.FC<CharacterProps> = ({
 }) => {
   const design = typeof profile === 'string' ? getCharacterProfile(profile) : profile;
 
-  // The renderer is deliberately isolated here. New silhouettes can be added
-  // later without rewriting the scene or animation timeline.
-  if (design.renderer === 'critter') {
+  if (design.renderer === 'image') {
+    if (!design.imageSrc) return null;
     return (
-      <Critter
-        x={x}
-        y={y}
-        size={size}
-        color={design.color}
-        shade={design.shade}
-        acc={(design.accessory ?? 'none') as Acc}
-        accColor={design.accessoryColor}
-        accShade={design.accessoryShade}
-        tag={tag ?? design.name}
-        tagColor={design.tagColor}
-        expr={expr ?? design.defaultExpression ?? 'idle'}
-        face={face}
-        phase={phase}
-        idle={idle}
-        armR={armR}
-        armRAngle={armRAngle}
-        armL={armL}
-        armLAngle={armLAngle}
-        lean={lean}
-        lift={lift}
-      />
+      <div
+        style={{
+          position: 'absolute',
+          left: x,
+          top: y - lift,
+          width: size,
+          height: size,
+          transform: `scaleX(${face})`,
+          transformOrigin: 'center bottom',
+        }}
+      >
+        <Img
+          src={staticFile(design.imageSrc)}
+          style={{width: '100%', height: '100%', objectFit: 'contain'}}
+        />
+      </div>
     );
   }
 
-  return null;
+  return (
+    <Critter
+      x={x}
+      y={y}
+      size={size}
+      color={design.color}
+      shade={design.shade}
+      acc={(design.accessory ?? 'none') as Acc}
+      accColor={design.accessoryColor}
+      accShade={design.accessoryShade}
+      tag={tag ?? design.name}
+      tagColor={design.tagColor}
+      expr={expr ?? design.defaultExpression ?? 'idle'}
+      face={face}
+      phase={phase}
+      idle={idle}
+      armR={armR}
+      armRAngle={armRAngle}
+      armL={armL}
+      armLAngle={armLAngle}
+      lean={lean}
+      lift={lift}
+    />
+  );
 };
