@@ -1,0 +1,11 @@
+{
+  "S01Hook": [["Pernahkah", 0, "hit", 0], ["uang", 0, "coin", 12]],
+  "S02Exchange": [["tukar", 0, "coin", 0], ["alat", 0, "pop", 10]],
+  "S03Work": [["bekerja", 0, "printer", 0], ["keahlian", 0, "stamp", 8]],
+  "S04Use": [["makanan", 0, "coin", 0], ["menabung", 0, "ding", 8]],
+  "S05Flow": [["bergerak", 0, "whoosh", 0], ["orang", 0, "slide", 8]],
+  "S06Chain": [["penjual", 0, "coin", 0], ["pemasok", 0, "printer", 8]],
+  "S07Economy": [["ekonomi", 0, "chime", 0]],
+  "S08Invest": [["disimpan", 0, "soft-swell", 0], ["menghasilkan", 0, "glint", 8]],
+  "S09Close": [["kebebasan", 0, "end-chime", 0]]
+}

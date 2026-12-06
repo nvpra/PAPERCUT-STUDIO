@@ -1,0 +1,94 @@
+name: Render video - Bagaimana Cara Uang Bekerja
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/render-uang-bekerja.yml"
+      - "episodes/01-uang-bekerja/**"
+      - "library/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: papercut-uang-bekerja
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - name: Ambil source
+        uses: actions/checkout@v4
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: library/papercut/template/package-lock.json
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instal FFmpeg dan rsync
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg rsync
+      - name: Instal audio narator
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install edge-tts numpy soundfile
+      - name: Siapkan browser render
+        run: |
+          CHROME_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          if [ -z "$CHROME_PATH" ]; then
+            npx --yes playwright@1.52.0 install chromium --with-deps
+            CHROME_PATH="$(find "$HOME/.cache/ms-playwright" -type f -name chrome | head -n 1)"
+          fi
+          test -n "$CHROME_PATH"
+          echo "CHROME_PATH=$CHROME_PATH" >> "$GITHUB_ENV"
+          echo "PUPPETE_EXECUTABLE_PATH=$CHROME_PATH" >> "$GITHUB_ENV"
+          "$CHROME_PATH" --version
+      - name: Siapkan proyek Remotion
+        run: |
+          set -euo pipefail
+          EP="$GITHUB_WORKSPACE/episodes/01-uang-bekerja"
+          P="$EP/papercut"
+          mkdir -p "$P"
+          cp -a library/papercut/template/. "$P/"
+          cp "$EP/papercut/episode.json" "$P/episode.json"
+          cp -a "$EP/papercut/src/scenes/." "$P/src/scenes/"
+          cp "$EP/papercut/tools/cue_sheet.json" "$P/tools/cue_sheet.json"
+          bash library/papercut/sync_kit.sh "$P"
+          cd "$P"
+          npm ci --no-audit --no-fund
+      - name: Buat narasi pria Bahasa Indonesia
+        run: python episodes/01-uang-bekerja/narration/generate_tts.py
+      - name: Bangun timing, adegan, musik dan efek suara
+        run: |
+          set -euo pipefail
+          export PAPERCUT_LIB="$GITHUB_WORKSPACE/library"
+          cd episodes/01-uang-bekerja/papercut
+          python "$PAPERCUT_LIB/tools/build_vo.py"
+          python "$PAPERCUT_LIB/papercut/stubs.py"
+          python "$PAPERCUT_LIB/tools/cues.py"
+          node "$PAPERCUT_LIB/audio/render.mjs"
+          npm run lint
+      - name: Render MP4
+        env:
+          PAPERCUT_PY: python
+        run: |
+          set -euo pipefail
+          cd episodes/01-uang-bekerja/papercut
+          bash "$GITHUB_WORKSPACE/library/tools/render.sh" --workers 2 --conc 2
+          test -s "out/uang-bekerja.mp4"
+          ffprobe -v error -show_entries format=duration,size -of json "out/uang-bekerja.mp4"
+      - name: Simpan MP4 sebagai artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: uang-bekerja-mp4
+          path: episodes/01-uang-bekerja/papercut/out/uang-bekerja.mp4
+          if-no-files-found: error
+          retention-days: 14

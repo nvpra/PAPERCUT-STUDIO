@@ -1,0 +1,64 @@
+{
+  "comp": "UangBekerja",
+  "out": "uang-bekerja",
+  "bed": "marimba-F-108",
+  "narration": "../narration",
+  "timing": "timing_narrator.js",
+  "fps": 30,
+  "start": 0.2,
+  "gap": 0.18,
+  "hold": 1.4,
+  "whipScene": "S05Flow",
+  "hook": {
+    "lines": [["BAGAIMANA", "UANG"], ["BEKERJA?"]],
+    "hot": ["UANG"],
+    "until": "bukan",
+    "size": 104,
+    "top": 250
+  },
+  "scenes": [
+    ["S01Hook", "l1_hook", 0],
+    ["S02Exchange", "l2_exchange", 0],
+    ["S03Work", "l3_work", 0],
+    ["S04Use", "l4_use", 0],
+    ["S05Flow", "l5_flow", 0],
+    ["S06Chain", "l6_chain", 0],
+    ["S07Economy", "l7_economy", 0],
+    ["S08Invest", "l8_invest", 0],
+    ["S09Close", "l9_close", 0]
+  ],
+  "banners": {
+    "S01Hook": "UANG TERUS BERGERAK",
+    "S02Exchange": "ALAT TUKAR",
+    "S03Work": "WAKTU JADI NILAI",
+    "S04Use": "BELI KEBUTUHAN",
+    "S05Flow": "UANG BERPINDAH",
+    "S06Chain": "RANTAI EKONOMI",
+    "S07Economy": "SEMUA TERHUBUNG",
+    "S08Invest": "UANG BISA BERTUMBUH",
+    "S09Close": "KELOLA DENGAN BIJAK"
+  },
+  "cuts": {
+    "S02Exchange": {"kind":"tapePull"},
+    "S03Work": {"kind":"pageTurn"},
+    "S04Use": {"kind":"tearAway"},
+    "S05Flow": {"kind":"zoomThrough"},
+    "S06Chain": {"kind":"stampCut"},
+    "S07Economy": {"kind":"popUpBook"},
+    "S08Invest": {"kind":"infiniteZoom"},
+    "S09Close": {"kind":"keyhole"}
+  },
+  "cutSfx": {
+    "*": "cut",
+    "S02Exchange": "tape-peel",
+    "S03Work": "page-flip",
+    "S04Use": "rip",
+    "S05Flow": "whip",
+    "S06Chain": "stamp",
+    "S07Economy": "pop",
+    "S08Invest": "whoosh",
+    "S09Close": "end-chime"
+  },
+  "sfxMinGapMs": 220,
+  "outroLead": 50
+}
