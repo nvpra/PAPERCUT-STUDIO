@@ -57,9 +57,6 @@ export const MoneyScene: React.FC<{id: SceneId}> = ({id}) => {
             <Disc x={540} y={1000} d={78} color="#D9AA4E" shade="#9C7433" />
           </PopIn>
         </Depth>
-        <Depth z={1}>
-          <Pill x={540} y={575} text={look.label} bg="#F1E7D5" color={C.ink} size={32} rot={-2} />
-        </Depth>
       </OrbitCamera>
     </AbsoluteFill>
   );
