@@ -2,15 +2,16 @@ import type {Acc, Expr} from './Critter';
 
 /**
  * A character's visual identity is data, separate from scene timing and camera work.
- * Add or replace profiles here; scenes should refer to a profile id rather than
- * hard-coding a character's colours and accessories.
+ * Use "critter" for the editable paper puppet, or "image" for a replaceable transparent
+ * PNG asset. Scene timing and camera moves stay unchanged when the profile is swapped.
  */
 export type CharacterProfile = {
   id: string;
   name: string;
-  renderer: 'critter';
-  color: string;
-  shade: string;
+  renderer: 'critter' | 'image';
+  color?: string;
+  shade?: string;
+  imageSrc?: string;
   accessory?: Acc;
   accessoryColor?: string;
   accessoryShade?: string;
@@ -40,6 +41,14 @@ export const CHARACTER_PROFILES: Record<string, CharacterProfile> = {
     accessoryShade: '#98763E',
     tagColor: '#315A87',
     defaultExpression: 'idle',
+  },
+  // Replace this file path with a transparent PNG placed in the episode's public folder.
+  // Example: public/characters/mascot.png -> imageSrc: 'characters/mascot.png'
+  customImage: {
+    id: 'customImage',
+    name: 'CUSTOM',
+    renderer: 'image',
+    imageSrc: 'characters/mascot.png',
   },
 };
 
