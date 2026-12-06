@@ -52,7 +52,7 @@ export const Character: React.FC<CharacterProps> = ({
         style={{
           position: 'absolute',
           left: x,
-          top: y - lift,
+          top: y - size - lift,
           width: size,
           height: size,
           transform: `scaleX(${face})`,
