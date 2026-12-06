@@ -2,7 +2,7 @@
   "comp": "UangBekerja",
   "out": "uang-bekerja",
   "bed": "marimba-F-108",
-  "narration": "../narration",
+  "narration": "../../narration",
   "timing": "timing_narrator.js",
   "fps": 30,
   "start": 0.2,
