@@ -1,0 +1,82 @@
+name: Render video - Harga Sebuah Keputusan
+on:
+  push:
+    paths:
+      - ".github/workflows/render-harga-sebuah-keputusan.yml"
+      - "episodes/08-harga-sebuah-keputusan/**"
+      - "library/**"
+permissions:
+  contents: read
+concurrency:
+  group: papercut-harga-sebuah-keputusan
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: library/papercut/template/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install media tools and narration
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg rsync
+          python -m pip install --upgrade pip
+          python -m pip install edge-tts numpy soundfile
+      - name: Prepare Chromium
+        run: |
+          npx --yes playwright@1.52.0 install chromium --with-deps
+          CHROME_PATH="$(find "$HOME/.cache/ms-playwright" -type f -name chrome | head -n 1)"
+          test -n "$CHROME_PATH"
+          echo "CHROME_PATH=$CHROME_PATH" >> "$GITHUB_ENV"
+          echo "PUPPETE_EXECUTABLE_PATH=$CHROME_PATH" >> "$GITHUB_ENV"
+      - name: Prepare Remotion episode
+        run: |
+          set -euo pipefail
+          EP="$GITHUB_WORKSPACE/episodes/08-harga-sebuah-keputusan"
+          P="$EP/build/papercut"
+          mkdir -p "$P"
+          cp -a library/papercut/template/. "$P/"
+          cp "$EP/papercut/episode.json" "$P/episode.json"
+          cp -a "$EP/papercut/src/scenes/." "$P/src/scenes/"
+          bash library/papercut/sync_kit.sh "$P"
+          cd "$P"
+          npm ci --no-audit --no-fund
+      - name: Generate Indonesian male narration
+        run: python episodes/08-harga-sebuah-keputusan/narration/generate_tts.py
+      - name: Build voice timing and disable subtitles
+        run: |
+          set -euo pipefail
+          export PAPERCUT_LIB="$GITHUB_WORKSPACE/library"
+          cd episodes/08-harga-sebuah-keputusan/build/papercut
+          python "$PAPERCUT_LIB/tools/build_vo.py"
+          echo '[]' > public/vo/captions.json
+          python "$PAPERCUT_LIB/papercut/stubs.py"
+          npm run lint
+      - name: Render Papercut 2D and add watermark
+        env:
+          PAPERCUT_PY: python
+        run: |
+          set -euo pipefail
+          cd episodes/08-harga-sebuah-keputusan/build/papercut
+          bash "$GITHUB_WORKSPACE/library/tools/render.sh" --workers 2 --conc 2
+          INPUT="out/harga-sebuah-keputusan.mp4"
+          OUTPUT="out/harga-sebuah-keputusan-final.mp4"
+          test -s "$INPUT"
+          ffmpeg -v error -y -i "$INPUT" -vf "tpad=stop_mode=clone:stop_duration=60,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='OTAK DUIT':fontcolor=white@0.86:fontsize=34:box=1:boxcolor=black@0.30:boxborderw=12:x=w-tw-48:y=42" -af "apad=pad_dur=60,atrim=0:60" -t 60 -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k "$OUTPUT"
+          test -s "$OUTPUT"
+          ffprobe -v error -show_entries format=duration,size -of json "$OUTPUT"
+      - name: Upload MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: harga-sebuah-keputusan-mp4
+          path: episodes/08-harga-sebuah-keputusan/build/papercut/out/harga-sebuah-keputusan-final.mp4
+          if-no-files-found: error
+          retention-days: 14
