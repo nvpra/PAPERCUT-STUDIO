@@ -1,4 +1,5 @@
 name: Render video - Orang Sukses
+# Re-render after all five scene registry wrappers are present.
 on:
   push:
     paths:
