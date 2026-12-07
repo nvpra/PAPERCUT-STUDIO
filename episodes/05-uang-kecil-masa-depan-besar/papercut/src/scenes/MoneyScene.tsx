@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame, interpolate} from 'remotion';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {C} from '../lib/tokens';
 import {Backdrop, BACKDROPS, type BackdropName} from '../lib/paper/backdrops';
 import {OrbitCamera, Depth} from '../lib/paper/camera';
