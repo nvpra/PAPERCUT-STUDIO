@@ -1,0 +1,67 @@
+{
+  "comp": "KebebasanFinansial",
+  "out": "jangan-menyerah-hari-ini",
+  "narration": "../../narration",
+  "timing": "timing_narrator.js",
+  "fps": 30,
+  "start": 0.2,
+  "gap": 0.2,
+  "hold": 2,
+  "scenes": [
+    [
+      "S01Hook",
+      "l1_hook",
+      0
+    ],
+    [
+      "S02Budget",
+      "l2_struggle",
+      0
+    ],
+    [
+      "S03Emergency",
+      "l3_fall",
+      0
+    ],
+    [
+      "S04Assets",
+      "l4_rise",
+      0
+    ],
+    [
+      "S05Close",
+      "l5_finish",
+      0
+    ]
+  ],
+  "banners": {
+    "S01Hook": "SAAT KAMU LELAH",
+    "S02Budget": "JALAN TERASA BERAT",
+    "S03Emergency": "GAGAL BUKAN AKHIR",
+    "S04Assets": "BANGKIT SEKALI LAGI",
+    "S05Close": "JANGAN MENYERAH"
+  },
+  "cuts": {
+    "S02Budget": {
+      "kind": "tapePull"
+    },
+    "S03Emergency": {
+      "kind": "pageTurn"
+    },
+    "S04Assets": {
+      "kind": "zoomThrough"
+    },
+    "S05Close": {
+      "kind": "keyhole"
+    }
+  },
+  "cutSfx": {
+    "*": "cut",
+    "S02Budget": "tape-peel",
+    "S03Emergency": "page-flip",
+    "S04Assets": "whoosh",
+    "S05Close": "end-chime"
+  },
+  "sfxMinGapMs": 220,
+  "outroLead": 50
+}
