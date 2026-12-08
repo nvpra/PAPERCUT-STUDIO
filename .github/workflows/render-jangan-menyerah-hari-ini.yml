@@ -3,7 +3,7 @@ on:
   push:
     paths:
       - ".github/workflows/render-jangan-menyerah-hari-ini.yml"
-      - "episodes/08-jangan-menyerah-hari-ini/**"
+      - "episodes/09-jangan-menyerah-hari-ini/**"
       - "library/**"
 permissions:
   contents: read
@@ -40,7 +40,7 @@ jobs:
       - name: Prepare Remotion episode
         run: |
           set -euo pipefail
-          EP="$GITHUB_WORKSPACE/episodes/08-jangan-menyerah-hari-ini"
+          EP="$GITHUB_WORKSPACE/episodes/09-jangan-menyerah-hari-ini"
           P="$EP/build/papercut"
           mkdir -p "$P"
           cp -a library/papercut/template/. "$P/"
@@ -50,12 +50,12 @@ jobs:
           cd "$P"
           npm ci --no-audit --no-fund
       - name: Generate Indonesian male narration
-        run: python episodes/08-jangan-menyerah-hari-ini/narration/generate_tts.py
+        run: python episodes/09-jangan-menyerah-hari-ini/narration/generate_tts.py
       - name: Build voice timing and disable subtitles
         run: |
           set -euo pipefail
           export PAPERCUT_LIB="$GITHUB_WORKSPACE/library"
-          cd episodes/08-jangan-menyerah-hari-ini/build/papercut
+          cd episodes/09-jangan-menyerah-hari-ini/build/papercut
           python "$PAPERCUT_LIB/tools/build_vo.py"
           echo '[]' > public/vo/captions.json
           python "$PAPERCUT_LIB/papercut/stubs.py"
@@ -65,7 +65,7 @@ jobs:
           PAPERCUT_PY: python
         run: |
           set -euo pipefail
-          cd episodes/08-jangan-menyerah-hari-ini/build/papercut
+          cd episodes/09-jangan-menyerah-hari-ini/build/papercut
           bash "$GITHUB_WORKSPACE/library/tools/render.sh" --workers 2 --conc 2
           INPUT="out/jangan-menyerah-hari-ini.mp4"
           OUTPUT="out/jangan-menyerah-hari-ini-final.mp4"
@@ -77,6 +77,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: jangan-menyerah-hari-ini-mp4
-          path: episodes/08-jangan-menyerah-hari-ini/build/papercut/out/jangan-menyerah-hari-ini-final.mp4
+          path: episodes/09-jangan-menyerah-hari-ini/build/papercut/out/jangan-menyerah-hari-ini-final.mp4
           if-no-files-found: error
           retention-days: 14
